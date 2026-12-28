@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval'; connect-src 'self'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>模拟医院 · 独立试玩</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231e4241' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23f4d288' d='M12 4h8v8h8v8h-8v8h-8v-8H4v-8h8z'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:dark}
+body{margin:0;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;background:#102827;color:#fdf5dc;font:14px/1.4 "Microsoft YaHei","PingFang SC",sans-serif;user-select:none}
+header,#pad{display:flex;align-items:center;gap:12px;background:#183735;padding:5px max(14px,env(safe-area-inset-right)) 5px max(14px,env(safe-area-inset-left))}
+h1{font-size:16px;letter-spacing:.04em;margin:0;white-space:nowrap}
+.cross{display:inline-block;width:18px;height:18px;background:#f5ce80;clip-path:polygon(33% 0,67% 0,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%)}
+button,select{border:none;border-radius:6px;font:inherit;cursor:pointer;touch-action:manipulation;min-height:30px;background:transparent;color:inherit}
+select,button:hover,button[aria-pressed=true],#pad button{background:#2a534e}
+select{padding:3px 8px;font-size:13px}
+button{display:inline-grid;place-items:center;padding:4px 7px}
+button:focus-visible,select:focus-visible{outline:2px solid #f5ce80}
+svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#status,.label{font-size:12px;white-space:nowrap;color:#b9d3ca}
+.label{margin-left:auto}
+#status{display:flex;align-items:center;gap:6px;color:#a2e3bd}
+#status:before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%}
+#status.warning{color:#ffd48a}
+#stage{flex:1;position:relative;display:grid;place-items:center;min-height:0;overflow:hidden}
+canvas{position:absolute;outline:none;touch-action:none;max-width:100%;max-height:100%;display:block}
+#ime{position:absolute;bottom:12%;left:50%;width:1px;height:1px;opacity:0;font-size:16px;pointer-events:none}
+#pad{flex-wrap:wrap;justify-content:center;gap:5px;padding-bottom:max(6px,env(safe-area-inset-bottom))}
+#pad button{min-width:36px}
+#loading{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#204f48,#102827);text-align:center;padding:16px;z-index:1}
+#loading .cross{width:46px;height:46px}
+#message{font-size:19px;font-weight:700}
+#detail{font-size:13px;color:#c4dbd1}
+#meter{appearance:none;width:min(270px,72vw);height:6px;border:0;background:#315850;accent-color:#f6d488;border-radius:8px;overflow:hidden}
+#meter::-webkit-progress-bar{background:#315850}
+#meter::-webkit-progress-value{background:#f6d488}
+#retry{background:#f6d488;color:#102827;padding:8px 16px}
+#hint{display:none}
+@media(max-width:910px),(max-height:540px){header{padding-block:2px;gap:7px}header button{padding:3px 6px}h1{font-size:14px}}
+@media(max-width:650px){.label,header .cross{display:none}#status{margin-left:auto}header{flex-wrap:wrap;gap:5px;padding-inline:8px}select{padding-inline:4px}#status{font-size:11px}}
+@media(orientation:portrait){#hint{display:block;position:absolute;bottom:8%;font-size:13px;color:#b9d3ca;pointer-events:none}}
+</style>
+<script type="module" src="./boot.js?v=faed8122126d95ab"></script>
+</head>
+<body>
+<header hidden>
+ <span class="cross"></span><h1>模拟医院</h1>
+ <select id="save" aria-label="切换独立存档">
+  <option value="main">新院经营</option><option value="showcase">全院体验</option><option value="trial">独立练习档</option>
+ </select>
+ <span class="label">独立试玩 · 门诊练习</span><span id="status">本机存档</span>
+ <button id="keyboard" aria-pressed="false" aria-label="屏幕按键" title="屏幕按键"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.4m3.4 0h.4m3.4 0h.4m3.4 0h.4M6 12h.4m3.4 0h.4m3.4 0h.4m3.4 0h.4M8 15h8"/></svg></button>
+ <button id="full" aria-label="全屏" title="全屏"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+</header>
+<main id="stage">
+ <canvas id="game" role="application" tabindex="0" aria-label="模拟医院游戏"></canvas>
+ <input id="ime" aria-label="搜索" tabindex="-1" autocomplete="off" spellcheck="false">
+ <span id="hint">横屏体验更佳 · 右上角可展开屏幕按键</span>
+ <div id="loading" role="status">
+  <span class="cross"></span><strong id="message">正在打开模拟医院…</strong>
+  <progress id="meter" max="100" value="0"></progress>
+  <span id="detail">首次进入需要加载院区图集</span>
+  <button hidden id="retry">重新加载</button>
+ </div>
+</main>
+<div id="pad" hidden></div>
+</body>
+</html>
