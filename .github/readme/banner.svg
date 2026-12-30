@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 380" width="1280" height="380" role="img" aria-label="模拟医院 · 门诊练习 · 独立试玩">
+  <title>模拟医院 · 门诊练习</title>
+  <defs>
+    <linearGradient id="evening" x2=".9" y2=".7"><stop stop-color="#103639"/><stop offset="1" stop-color="#1a5b5c"/></linearGradient>
+    <linearGradient id="street" x2="1" y2="0"><stop stop-color="#183938" stop-opacity="0"/><stop offset="1" stop-color="#061e2a" stop-opacity=".66"/></linearGradient>
+    <pattern id="screen" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 1H6" stroke="#9bdccb" stroke-opacity=".1"/></pattern>
+    <g id="window"><path d="M0 0h43v43H0Z" fill="#284b56"/><path d="M5 5h14v26H5zm19 0h14v26H24z" fill="#98dece"/><path d="M-4 38H47V46H-4Z" fill="#f6f2d6"/></g>
+    <style>@media(prefers-reduced-motion:reduce){.lights{display:none}}</style>
+  </defs>
+  <rect width="1280" height="380" rx="18" fill="url(#evening)"/>
+  <rect class="lights" width="1280" height="380" rx="18" fill="url(#screen)" opacity=".1"><animate attributeName="opacity" values=".1;.84;.1" dur="9s" repeatCount="indefinite"/></rect>
+  <path d="M477 312H644V231H675V155H714V191H757V254H1090V176H1131V132H1174V193H1216V247H1280V353H477Z" fill="url(#street)"/>
+  <g transform="translate(941 198)" shape-rendering="crispEdges">
+    <path d="M-219 124H224" stroke="#8dc8ac" stroke-width="7"/>
+    <path d="M-185 123V-31H185V123Z" fill="#92bcad"/>
+    <path d="M-196-36H196V-19H-196Z" fill="#45787b"/>
+    <path d="M-194-43H194V-28H-194Z" fill="#a1e9cc"/>
+    <use href="#window" x="-165" y="-6"/><use href="#window" x="-108" y="-6"/>
+    <use href="#window" x="65" y="-6"/><use href="#window" x="122" y="-6"/>
+    <use href="#window" x="-165" y="60"/><use href="#window" x="-108" y="60"/>
+    <use href="#window" x="65" y="60"/><use href="#window" x="122" y="60"/>
+    <path fill="#ffdb86" d="M-160-1h14v26h-14zm19 0h14v26h-14zM127 65h14v26h-14zm19 0h14v26h-14z"/>
+    <path class="lights" fill="#ffdc8d" d="M70-1h14v26H70zm19 0h14v26H89z"><animate attributeName="opacity" values="0;0;1;1;0" dur="8s" repeatCount="indefinite"/></path>
+    <path fill="#fcf1d2" d="M-58-104H58V122H-58Z"/>
+    <path fill="#78c9b9" d="M-66-119H66V-98H-66Z"/>
+    <path fill="#277a72" d="M-68-106H68V-96H-68Z"/>
+    <path fill="#13716c" d="M-12-78H12V-55H35V-31H12V-8H-12V-31H-35V-55H-12Z"/>
+    <path d="M-43 31H43V121H-43Z" fill="#254052"/>
+    <path d="M-34 46H-4V120H-34ZM4 46H34V120H4Z" fill="#82d8c6"/>
+    <path d="M-68 11H68V37H-68Z" fill="#ee8c63"/>
+    <path d="M-68 11H68V24H-68Z" fill="#ffcb82"/>
+    <path d="M-43 121H43V130H-43ZM-57 130H57V138H-57Z" fill="#ffedce"/>
+    <path d="M-217 116V78H-210V65H-188V78H-180V116ZM192 116V82H201V72H215V82H224V116Z" fill="#54ae8a"/>
+  </g>
+  <text x="76" y="104" font-size="23" font-family="Consolas,monospace" font-weight="bold" letter-spacing="5" fill="#9cdec6">SIM HOSPITAL</text>
+  <text x="68" y="224" font-size="102" font-weight="bold" letter-spacing="8" font-family="Microsoft YaHei,PingFang SC,sans-serif" fill="#fff6db">模拟医院</text>
+  <rect x="78" y="271" width="15" height="15" fill="#ffbf6f"/>
+  <rect class="lights" x="78" y="271" width="15" height="15" fill="#fff9d3"><animate attributeName="opacity" values="0;1;0" dur="3s" repeatCount="indefinite"/></rect>
+  <text x="115" y="290" font-size="32" letter-spacing="5" fill="#b9ead9" font-family="Microsoft YaHei,PingFang SC,sans-serif">门诊练习 · 独立试玩</text>
+</svg>
